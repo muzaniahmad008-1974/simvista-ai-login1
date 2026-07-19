@@ -1,0 +1,2010 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Perumus Visi, Misi, dan Tujuan Satuan Pendidikan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<style>
+  :root{
+    --bg:#0F1B33;
+    --bg-elev:#172745;
+    --bg-panel:#1D3157;
+    --bg-panel-2:#22375F;
+    --ink:#F3ECDA;
+    --ink-dim:#AEB9D3;
+    --ink-faint:#7C88A6;
+    --line:rgba(243,236,218,0.13);
+    --line-strong:rgba(243,236,218,0.24);
+    --gold:#C9A227;
+    --gold-soft:#E4C766;
+    --terracotta:#C1502E;
+    --teal:#3E8F86;
+    --amber:#E2A33D;
+    --sage:#7FAE7A;
+    --radius:14px;
+    --serif:'Fraunces', serif;
+    --sans:'Plus Jakarta Sans', sans-serif;
+    --mono:'JetBrains Mono', monospace;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(1200px 800px at 85% -10%, rgba(201,162,39,0.08), transparent 60%),
+      radial-gradient(900px 700px at -10% 110%, rgba(62,143,134,0.10), transparent 55%),
+      var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    min-height:100vh;
+  }
+  ::selection{background:rgba(201,162,39,0.35);}
+  :focus-visible{outline:2px solid var(--gold-soft); outline-offset:2px;}
+  button{font-family:var(--sans); cursor:pointer;}
+  textarea,input,select{font-family:var(--sans);}
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+
+  .app-shell{
+    max-width:1180px;
+    margin:0 auto;
+    padding:28px 20px 80px;
+  }
+  .masthead{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:20px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:20px;
+    margin-bottom:28px;
+    flex-wrap:wrap;
+  }
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--gold-soft);
+    margin-bottom:8px;
+  }
+  .masthead h1{
+    font-family:var(--serif);
+    font-weight:500;
+    font-size:32px;
+    line-height:1.15;
+    margin:0;
+    color:var(--ink);
+  }
+  .masthead .school-tag{
+    text-align:right;
+    font-size:13px;
+    color:var(--ink-dim);
+  }
+  .masthead .school-tag strong{
+    display:block;
+    font-family:var(--serif);
+    font-size:17px;
+    color:var(--gold-soft);
+    font-weight:500;
+  }
+
+  .layout{
+    display:grid;
+    grid-template-columns:230px 1fr;
+    gap:32px;
+    align-items:start;
+  }
+  @media (max-width:820px){
+    .layout{grid-template-columns:1fr;}
+  }
+
+  /* Thread wizard sidebar */
+  .thread-rail{position:relative; padding-left:6px;}
+  .thread-rail .stem{
+    position:absolute;
+    left:17px; top:8px; bottom:8px;
+    width:2px;
+    background:var(--line);
+  }
+  .thread-rail .stem-fill{
+    position:absolute;
+    left:17px; top:8px;
+    width:2px;
+    background:linear-gradient(var(--gold), var(--gold-soft));
+    transition:height 0.4s ease;
+  }
+  .step-node{
+    position:relative;
+    display:flex;
+    align-items:flex-start;
+    gap:14px;
+    padding:12px 8px;
+    cursor:pointer;
+    border-radius:10px;
+    transition:background 0.15s ease;
+  }
+  .step-node:hover{background:rgba(243,236,218,0.04);}
+  .step-node .dot{
+    flex:none;
+    width:20px; height:20px;
+    border-radius:50%;
+    background:var(--bg-elev);
+    border:2px solid var(--line-strong);
+    z-index:1;
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--mono);
+    font-size:10px;
+    color:var(--ink-faint);
+    margin-top:2px;
+  }
+  .step-node.done .dot{background:var(--gold); border-color:var(--gold); color:#12203D;}
+  .step-node.active .dot{background:var(--bg); border-color:var(--gold-soft); color:var(--gold-soft); box-shadow:0 0 0 4px rgba(201,162,39,0.15);}
+  .step-node .label{padding-top:1px;}
+  .step-node .label .t{font-size:13.5px; color:var(--ink-dim); line-height:1.35;}
+  .step-node.active .label .t{color:var(--ink); font-weight:600;}
+  .step-node.done .label .t{color:var(--ink-dim);}
+  .step-node .label .s{font-size:11px; color:var(--ink-faint); margin-top:2px;}
+
+  .panel{
+    background:var(--bg-elev);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:28px 30px;
+  }
+  .panel h2{
+    font-family:var(--serif);
+    font-weight:500;
+    font-size:23px;
+    margin:0 0 6px;
+    color:var(--ink);
+  }
+  .panel .lede{
+    font-size:13.5px;
+    color:var(--ink-dim);
+    line-height:1.55;
+    margin:0 0 24px;
+    max-width:640px;
+  }
+  .field{margin-bottom:18px;}
+  .field label{
+    display:block;
+    font-size:12px;
+    letter-spacing:0.02em;
+    color:var(--gold-soft);
+    margin-bottom:6px;
+    font-weight:600;
+  }
+  .field .hint{font-size:11.5px; color:var(--ink-faint); margin-top:5px; line-height:1.5;}
+  input[type=text], textarea, select{
+    width:100%;
+    background:var(--bg-panel);
+    border:1px solid var(--line-strong);
+    border-radius:9px;
+    color:var(--ink);
+    padding:11px 13px;
+    font-size:14px;
+    line-height:1.5;
+    resize:vertical;
+  }
+  input[type=text]:focus, textarea:focus, select:focus{border-color:var(--gold-soft);}
+  textarea{min-height:88px;}
+  .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  @media (max-width:560px){.grid-2{grid-template-columns:1fr;}}
+
+  .pill-group{display:flex; gap:10px; flex-wrap:wrap;}
+  .pill{
+    padding:9px 15px;
+    border-radius:999px;
+    border:1px solid var(--line-strong);
+    background:var(--bg-panel);
+    color:var(--ink-dim);
+    font-size:13px;
+  }
+  .pill.selected{background:rgba(201,162,39,0.16); border-color:var(--gold); color:var(--gold-soft); font-weight:600;}
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:11px 20px;
+    border-radius:9px;
+    border:1px solid transparent;
+    font-size:13.5px;
+    font-weight:600;
+    letter-spacing:0.01em;
+  }
+  .btn-primary{background:var(--gold); color:#16233F;}
+  .btn-primary:hover{background:var(--gold-soft);}
+  .btn-primary:disabled{opacity:0.45; cursor:not-allowed;}
+  .btn-ghost{background:transparent; border-color:var(--line-strong); color:var(--ink-dim);}
+  .btn-ghost:hover{border-color:var(--ink-dim); color:var(--ink);}
+  .btn-sm{padding:7px 13px; font-size:12.5px;}
+
+  .actions-row{display:flex; justify-content:space-between; align-items:center; margin-top:28px; gap:12px; flex-wrap:wrap;}
+  .actions-row .right{display:flex; gap:10px;}
+
+  .stakeholder-card{
+    border:1px solid var(--line);
+    border-radius:11px;
+    padding:16px 18px;
+    margin-bottom:14px;
+    background:var(--bg-panel);
+    border-left:3px solid var(--sh-color, var(--gold));
+  }
+  .stakeholder-card .head{display:flex; align-items:center; gap:9px; margin-bottom:4px;}
+  .stakeholder-card .swatch{width:9px; height:9px; border-radius:50%; background:var(--sh-color, var(--gold));}
+  .stakeholder-card .name{font-family:var(--serif); font-size:16px; font-weight:500;}
+  .stakeholder-card .qs{font-size:11.5px; color:var(--ink-faint); margin:6px 0 10px; line-height:1.6;}
+  .question-block{margin-bottom:16px;}
+  .question-block:last-child{margin-bottom:0;}
+  .question-block .q-text{font-size:13px; color:var(--ink-dim); margin-bottom:7px; line-height:1.5;}
+  .example-row{display:flex; flex-wrap:wrap; gap:7px; margin-top:8px;}
+  .example-chip{
+    font-size:11.5px;
+    padding:5px 11px;
+    border-radius:999px;
+    border:1px dashed var(--line-strong);
+    color:var(--ink-faint);
+    cursor:pointer;
+    background:transparent;
+    line-height:1.4;
+    transition:border-color 0.15s ease, color 0.15s ease;
+  }
+  .example-chip:hover{border-color:var(--gold-soft); color:var(--gold-soft);}
+  .chip-kat{color:var(--teal); font-weight:600; margin-right:2px;}
+  .program-sub{font-size:12px; color:var(--ink-faint); margin-top:4px; line-height:1.5;}
+  .option-sub{font-size:12px; color:var(--ink-faint); margin-top:5px; line-height:1.5;}
+
+  .thread-merge{
+    display:flex; justify-content:center; margin:6px 0 26px;
+  }
+
+  .ai-panel{
+    margin-top:10px;
+    border:1px dashed var(--line-strong);
+    border-radius:11px;
+    padding:18px 20px;
+    background:rgba(201,162,39,0.04);
+  }
+  .ai-panel .ai-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;}
+  .ai-panel .ai-title{font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold-soft); font-family:var(--mono);}
+  .loading-line{font-size:13px; color:var(--ink-dim); font-style:italic;}
+  .error-line{font-size:13px; color:var(--amber);}
+
+  .option-card{
+    border:1px solid var(--line-strong);
+    border-radius:10px;
+    padding:14px 16px;
+    margin-bottom:10px;
+    cursor:pointer;
+    background:var(--bg-panel-2);
+  }
+  .option-card.selected{border-color:var(--gold); background:rgba(201,162,39,0.10);}
+  .option-card .qtext{font-family:var(--serif); font-size:16px; line-height:1.45; color:var(--ink);}
+  .indikator-chip{
+    display:inline-block;
+    font-size:11px;
+    color:var(--teal);
+    border:1px solid rgba(62,143,134,0.5);
+    padding:2px 9px;
+    border-radius:999px;
+    margin:6px 6px 0 0;
+  }
+  .akronim-tag{
+    margin-top:8px; font-size:12px; color:var(--gold-soft);
+    background:rgba(201,162,39,0.10); border:1px solid rgba(201,162,39,0.3);
+    border-radius:8px; padding:6px 10px; line-height:1.5;
+  }
+
+  .criteria-list{list-style:none; padding:0; margin:14px 0 0;}
+  .criteria-list li{
+    display:flex; gap:9px; align-items:flex-start;
+    font-size:12.5px; color:var(--ink-dim);
+    margin-bottom:7px; line-height:1.5;
+  }
+  .criteria-list .mark{flex:none; width:16px; height:16px; border-radius:5px; display:flex; align-items:center; justify-content:center; font-size:10px; margin-top:1px;}
+  .mark.ok{background:rgba(127,174,122,0.22); color:var(--sage);}
+  .mark.warn{background:rgba(226,163,61,0.22); color:var(--amber);}
+
+  .misi-block, .tujuan-block{
+    border:1px solid var(--line);
+    border-radius:11px;
+    padding:16px 18px;
+    margin-bottom:16px;
+    background:var(--bg-panel);
+  }
+  .misi-block .src, .tujuan-block .src{
+    font-size:11px; color:var(--ink-faint); margin-bottom:8px;
+    font-family:var(--mono);
+  }
+  .final-doc{
+    background:var(--bg-panel);
+    border:1px solid var(--line-strong);
+    border-radius:12px;
+    padding:26px 28px;
+  }
+  .final-doc h3{font-family:var(--serif); font-size:13px; letter-spacing:0.08em; text-transform:uppercase; color:var(--gold-soft); margin:22px 0 10px;}
+  .final-doc h3:first-child{margin-top:0;}
+  .final-doc .visi-text{font-family:var(--serif); font-size:20px; line-height:1.5; color:var(--ink);}
+  .final-doc ol, .final-doc ul{margin:0; padding-left:20px;}
+  .final-doc li{font-size:14.5px; line-height:1.7; color:var(--ink); margin-bottom:6px;}
+  .checklist-item{display:flex; gap:10px; padding:11px 0; border-bottom:1px solid var(--line);}
+  .checklist-item:last-child{border-bottom:none;}
+  .checklist-item .icon{flex:none; font-size:14px; margin-top:1px;}
+  .checklist-item .q{font-size:13px; color:var(--ink-dim); line-height:1.5;}
+  .checklist-item .note{font-size:12px; color:var(--ink-faint); margin-top:3px; line-height:1.5;}
+
+  .dim-tag{
+    display:inline-block; font-size:10.5px; padding:2px 8px; border-radius:999px;
+    background:rgba(201,162,39,0.14); color:var(--gold-soft); margin:2px 4px 2px 0;
+    border:1px solid rgba(201,162,39,0.35);
+  }
+  .waktu-tag{
+    display:inline-block; font-size:11px; color:var(--teal); margin-left:9px;
+    border:1px solid rgba(62,143,134,0.5); padding:2px 9px; border-radius:999px;
+  }
+  .program-item{
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    padding:10px 14px; margin-bottom:8px;
+    background:var(--bg-panel-2); border:1px solid var(--line-strong); border-radius:9px;
+    font-size:13.5px;
+  }
+  .program-item .remove-x{font-size:11px; color:var(--ink-faint); cursor:pointer; flex:none;}
+  .program-item .remove-x:hover{color:var(--amber);}
+  .program-form{display:grid; grid-template-columns:2fr 1.3fr auto; gap:10px; align-items:center;}
+  @media (max-width:640px){.program-form{grid-template-columns:1fr;}}
+  .empty-note{font-size:12.5px; color:var(--ink-faint); font-style:italic;}
+
+  .apikey-toggle{
+    display:flex; align-items:center; gap:7px;
+    background:var(--bg-panel); border:1px solid var(--line-strong); border-radius:999px;
+    color:var(--ink-dim); font-size:12px; padding:8px 14px;
+  }
+  .apikey-toggle:hover{border-color:var(--gold-soft); color:var(--ink);}
+  .status-dot{width:7px; height:7px; border-radius:50%; background:var(--ink-faint); flex:none;}
+  .status-dot.on{background:var(--sage);}
+  .status-dot.off{background:var(--amber);}
+
+  .modal-overlay{
+    position:fixed; inset:0; z-index:1000;
+    background:rgba(6,11,22,0.6);
+    display:flex; align-items:center; justify-content:center;
+    padding:20px;
+  }
+  .modal-box{
+    width:100%; max-width:380px;
+    background:var(--bg-panel); border:1px solid var(--line-strong); border-radius:14px;
+    padding:22px 22px 20px;
+    box-shadow:0 20px 50px rgba(0,0,0,0.45);
+    max-height:90vh; overflow-y:auto;
+  }
+  .modal-head{display:flex; align-items:flex-start; justify-content:space-between; gap:10px; margin-bottom:4px;}
+  .modal-close{
+    background:transparent; border:none; color:var(--ink-faint); font-size:16px;
+    line-height:1; padding:4px; flex:none;
+  }
+  .modal-close:hover{color:var(--ink);}
+  .apikey-title{font-family:var(--serif); font-size:16px; color:var(--gold-soft);}
+  .apikey-desc{font-size:12px; color:var(--ink-faint); line-height:1.6; margin:0 0 14px;}
+  .apikey-input-row{display:flex; gap:8px; margin-bottom:16px;}
+  .apikey-input-row input{flex:1; min-width:0;}
+  .apikey-reveal{
+    flex:none; font-size:11.5px; color:var(--ink-dim);
+    background:var(--bg-panel-2); border:1px solid var(--line-strong); border-radius:9px;
+    padding:0 12px;
+  }
+  .apikey-reveal:hover{color:var(--ink); border-color:var(--gold-soft);}
+  .apikey-actions{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;}
+  .apikey-link{font-size:11.5px; color:var(--teal); text-decoration:none;}
+  .apikey-link:hover{text-decoration:underline;}
+
+  #print-root{display:none;}
+  @media print{
+    body{background:#fff !important;}
+    .app-shell > *{display:none !important;}
+    .app-shell{max-width:none; padding:0; margin:0;}
+    #print-root{display:block !important;}
+    #print-root .p-title{font-family:'Fraunces', serif; font-size:22px; margin:0 0 2px; color:#1a1a1a;}
+    #print-root .p-sub{font-size:12px; color:#444; margin:0 0 22px;}
+    #print-root h3{font-family:'Fraunces', serif; font-size:13px; letter-spacing:0.06em; text-transform:uppercase; color:#8a6d1a; margin:20px 0 8px; border-bottom:1px solid #ddd; padding-bottom:4px;}
+    #print-root h3:first-of-type{margin-top:0;}
+    #print-root .p-visi{font-family:'Fraunces', serif; font-size:17px; font-style:italic; color:#1a1a1a; line-height:1.5;}
+    #print-root li{color:#1a1a1a; font-size:12.5px; line-height:1.6; margin-bottom:5px;}
+    #print-root .p-waktu{color:#555; font-size:11px;}
+    #print-root .p-sub{color:#555; font-size:11px; margin-top:2px;}
+    #print-root .p-check-item{padding:6px 0; border-bottom:1px solid #eee; font-size:12px; color:#1a1a1a;}
+    #print-root .p-check-item .p-note{color:#666; font-size:11px;}
+    @page{margin:18mm 16mm;}
+  }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const {
+  useState,
+  useMemo,
+  useRef
+} = React;
+
+/* ---------------- Grounded reference content (from Panduan Pengembangan
+   Kurikulum Satuan Pendidikan, Edisi Revisi 2025) ---------------- */
+
+const PANDUAN_CONTEXT = `Rujukan wajib: Panduan Pengembangan Kurikulum Satuan Pendidikan (Kemendikdasmen, Edisi Revisi 2025), Komponen 2: Visi, Misi, dan Tujuan. Gunakan HANYA prinsip berikut, jangan gunakan teori manajemen strategis umum di luar ini.
+
+VISI: cita-cita bersama warga satuan pendidikan di masa depan, dirumuskan dari masukan seluruh warga (bukan dari kepala sekolah sendiri). Kriteria wajib: (a) menggambarkan masa depan yang ingin dicapai satuan pendidikan; (b) memberi panduan/arahan serta motivasi bagi warga; (c) realistis, kredibel, atraktif, mudah dipahami, relatif singkat, berfokus pada mutu, dan berpusat pada murid.
+
+MISI: pernyataan bagaimana satuan pendidikan mencapai visi, jadi rujukan program jangka pendek/menengah/panjang. Kriteria wajib: (a) menunjukkan jelas apa yang hendak dicapai; (b) HARUS berbentuk kalimat tindakan (kata kerja aktif), BUKAN kalimat keadaan seperti pada visi; (c) punya keterkaitan/benang merah yang jelas dengan satu indikator visi tertentu (satu indikator visi boleh dijabarkan menjadi 1-3 kalimat misi); (d) menggambarkan upaya bersama yang berorientasi pada murid.
+
+TUJUAN: gambaran hasil yang dicapai dalam kurun waktu tertentu, menerjemahkan kalimat misi menjadi aksi spesifik dan terukur. Prinsip wajib SMART+ER: Specific (sederhana, spesifik, menunjukkan ciri khas satuan pendidikan), Measurable (ada kriteria ketercapaian yang jelas), Achievable (masuk akal, dapat dicapai seluruh warga), Relevant (relevan dengan misi, berpihak pada murid), Time-bound (ada alokasi waktu pencapaian yang jelas), Evaluated (perlu dievaluasi berkala), Reviewed (perlu ditinjau dan direfleksikan berkelanjutan).
+
+DELAPAN DIMENSI PROFIL LULUSAN (fondasi tujuan pendidikan nasional, wajib jadi acuan tujuan): 1) Keimanan dan ketakwaan kepada Tuhan Yang Maha Esa, 2) Kewargaan, 3) Penalaran kritis, 4) Kreativitas, 5) Kolaborasi, 6) Kemandirian, 7) Kesehatan, 8) Komunikasi.
+
+PROSES PERUMUSAN VISI: kumpulkan masukan/aspirasi dari perwakilan warga (murid; pendidik & tenaga kependidikan; orang tua; untuk satuan pendidikan tahap mahir tambahkan alumni, mitra dunia kerja, dan dinas pendidikan). Dari jawaban-jawaban itu, temukan PERSAMAAN/BENANG MERAH sebagai representasi harapan bersama warga -> jadikan dasar indikator-indikator pencapaian visi -> ubah jadi satu kalimat visi.
+
+PENYELARASAN AKHIR - cek dengan pertanyaan: apakah visi menggambarkan harapan seluruh warga satuan pendidikan? apakah visi menyatakan tujuan besar yang ingin dicapai? apakah visi sudah berpusat pada murid? apakah misi jelas menyatakan hal yang perlu dilakukan untuk mencapai visi? apakah semua warga memahami prioritas untuk mencapai visi? apakah tujuan secara jelas menyatakan hasil aksi untuk mencapai misi? apakah strategi untuk mencapai misi realistis dijalankan? Visi, misi, tujuan tidak boleh bertentangan dengan Tujuan Pendidikan Nasional dan struktur kurikulum yang berlaku.
+
+PROGRAM KEGIATAN: aksi-aksi dalam kalimat tujuan selanjutnya digunakan manajemen satuan pendidikan untuk menyusun PROGRAM KERJA yang konkret, memiliki alokasi waktu pelaksanaan yang jelas, dan direfleksikan/dievaluasi secara berkala (selaras prinsip Time-bound, Evaluated, Reviewed). Satu tujuan dapat diturunkan menjadi 1-3 program kegiatan.`;
+const DIMENSI_PROFIL = ["Keimanan & ketakwaan kepada Tuhan YME", "Kewargaan", "Penalaran kritis", "Kreativitas", "Kolaborasi", "Kemandirian", "Kesehatan", "Komunikasi"];
+const STAKEHOLDERS_BASE = [{
+  key: "murid",
+  nama: "Murid",
+  color: "var(--terracotta)",
+  qs: [{
+    text: "Apa kebutuhan yang ingin dipenuhi di satuan pendidikan?",
+    examples: ["Ruang belajar yang nyaman dan aman untuk bereksplorasi", "Guru yang mau mendengarkan pendapat murid", "Fasilitas olahraga dan kesenian yang memadai"]
+  }, {
+    text: "Satuan pendidikan seperti apa yang kamu inginkan?",
+    examples: ["Sekolah yang menyenangkan, tidak menakutkan", "Sekolah yang menghargai perbedaan kemampuan setiap murid", "Sekolah yang dekat dengan alam dan kehidupan sehari-hari"]
+  }, {
+    text: "Hal apa yang paling ingin didapat/dipelajari/dikuasai di sini?",
+    examples: ["Keterampilan hidup yang bisa dipakai di rumah dan masyarakat", "Kepercayaan diri untuk berbicara di depan umum", "Kemampuan berpikir kritis, bukan sekadar menghafal"]
+  }, {
+    text: "Apa yang paling penting bagi kamu di satuan pendidikan?",
+    examples: ["Punya teman dan lingkungan yang suportif", "Diperlakukan adil oleh guru dan teman", "Bisa mengembangkan bakat/minat, bukan hanya akademik"]
+  }]
+}, {
+  key: "pendidik",
+  nama: "Pendidik & Tenaga Kependidikan",
+  color: "var(--teal)",
+  qs: [{
+    text: "Mengapa memilih profesi/bekerja di satuan pendidikan ini? Apa yang ingin dicapai?",
+    examples: ["Ingin membentuk karakter murid, bukan sekadar mengajar materi", "Terpanggil mendidik anak-anak di daerah dengan akses terbatas", "Ingin menjadi bagian dari perubahan mutu pendidikan di daerah ini"]
+  }, {
+    text: "Apa harapan terhadap murid di sini? Ingin jadi individu seperti apa saat lulus?",
+    examples: ["Murid yang mandiri, berakhlak baik, dan siap menghadapi tantangan", "Murid yang bangga dengan identitas dan budaya daerahnya", "Murid yang punya keterampilan untuk melanjutkan pendidikan atau bekerja"]
+  }, {
+    text: "Nilai-nilai apa yang dipercayai, dan bagaimana menanamkannya pada murid?",
+    examples: ["Kejujuran dan tanggung jawab, ditanamkan lewat pembiasaan harian", "Gotong royong, dipraktikkan lewat kegiatan bersama warga sekolah", "Rasa syukur dan kepedulian lingkungan, lewat program sekolah"]
+  }]
+}, {
+  key: "orangtua",
+  nama: "Orang Tua",
+  color: "var(--gold)",
+  qs: [{
+    text: "Mengapa memilih satuan pendidikan ini?",
+    examples: ["Dekat rumah dan mudah dijangkau", "Reputasi baik dalam mendidik karakter, bukan hanya nilai akademik", "Guru-gurunya dikenal perhatian pada murid"]
+  }, {
+    text: "Apa harapan terhadap satuan pendidikan?",
+    examples: ["Anak dibimbing dengan disiplin tapi tetap penuh kasih sayang", "Ada komunikasi terbuka antara sekolah dan orang tua", "Sekolah mendukung minat dan bakat anak, tidak hanya akademik"]
+  }, {
+    text: "Pribadi murid seperti apa yang diharapkan?",
+    examples: ["Anak yang jujur, sopan, dan bertanggung jawab", "Anak yang percaya diri dan mampu bergaul dengan baik", "Anak yang mencintai agama dan budaya keluarganya"]
+  }, {
+    text: "Hal paling penting apa yang perlu dipelajari di sini?",
+    examples: ["Dasar-dasar agama dan akhlak yang kuat", "Kemampuan membaca, menulis, dan berhitung yang matang", "Keterampilan hidup yang berguna kelak"]
+  }]
+}];
+const STAKEHOLDERS_MAHIR = [{
+  key: "alumni",
+  nama: "Alumni",
+  color: "#8B7FC7",
+  qs: [{
+    text: "Apakah mapel yang diambil selaras dengan jurusan/pekerjaan yang ditekuni sekarang?",
+    examples: ["Sebagian besar relevan, terutama pelajaran eksakta", "Kurang relevan, harus belajar banyak hal baru setelah lulus", "Cukup relevan, terutama keterampilan berbahasa"]
+  }, {
+    text: "Tantangan terbesar apa saat baru masuk jenjang berikutnya/dunia kerja?",
+    examples: ["Kurang percaya diri berbicara di depan umum", "Belum terbiasa berpikir kritis dan menyelesaikan masalah sendiri", "Minim pengalaman praktik langsung/kerja lapangan"]
+  }, {
+    text: "Apakah satuan pendidikan memberi kompetensi yang mumpuni?",
+    examples: ["Cukup, terutama pada dasar keilmuan dan karakter", "Perlu diperkuat lagi pada keterampilan teknis/digital", "Sudah baik, tapi perlu lebih banyak praktik nyata"]
+  }]
+}, {
+  key: "mitra",
+  nama: "Mitra Dunia Kerja",
+  color: "#5C9EAD",
+  qs: [{
+    text: "Bidang pekerjaan apa yang akan sangat dibutuhkan 10 tahun dari sekarang?",
+    examples: ["Pengolahan hasil perikanan dan kelautan bernilai tambah", "Teknologi digital dan literasi data", "Kewirausahaan berbasis potensi lokal"]
+  }, {
+    text: "Kompetensi seperti apa yang diharapkan dari lulusan?",
+    examples: ["Kemampuan beradaptasi dan belajar hal baru dengan cepat", "Etos kerja disiplin dan mampu bekerja dalam tim", "Keterampilan teknis dasar sesuai bidang usaha setempat"]
+  }, {
+    text: "Profil pekerja seperti apa yang menonjol/dapat memimpin di bidangnya?",
+    examples: ["Inisiatif tinggi dan berani mengambil keputusan", "Mampu berkomunikasi dan bernegosiasi dengan baik", "Punya integritas dan konsisten menjaga kualitas kerja"]
+  }]
+}, {
+  key: "dinas",
+  nama: "Dinas Pendidikan",
+  color: "#B08D57",
+  qs: [{
+    text: "Apa visi, misi, dan tujuan daerah?",
+    examples: ["Mewujudkan generasi daerah yang unggul, berkarakter, dan berdaya saing", "Meningkatkan mutu pendidikan berbasis potensi lokal", "Mendukung pemerataan akses pendidikan berkualitas di seluruh wilayah"]
+  }, {
+    text: "Perubahan sistem apa yang terjadi di daerah setempat?",
+    examples: ["Penerapan kurikulum berbasis Rapor Pendidikan", "Penguatan program literasi dan numerasi daerah", "Integrasi pendidikan karakter dalam kebijakan daerah"]
+  }, {
+    text: "Adakah integrasi aktivitas yang mendukung pencapaian visi satuan pendidikan?",
+    examples: ["Ada, lewat program pendampingan pengawas sekolah", "Ada, lewat kemitraan dengan dunia usaha/industri setempat", "Masih terbatas, perlu penguatan koordinasi lebih lanjut"]
+  }]
+}];
+const KEKHASAN_EXAMPLES = ["Wilayah pesisir, sebagian besar orang tua nelayan/petambak", "Kawasan pertanian, banyak murid membantu orang tua di ladang", "Perkotaan padat, keberagaman sosial-ekonomi tinggi", "Akses internet dan transportasi masih terbatas", "Kuat pada nilai kegotongroyongan dan kearifan lokal"];
+const PENYELARASAN_QUESTIONS = ["Apakah visi menggambarkan harapan seluruh warga satuan pendidikan?", "Apakah visi menyatakan tujuan besar yang ingin dicapai?", "Apakah visi sudah berpusat pada murid?", "Apakah misi jelas menyatakan hal yang perlu dilakukan untuk mencapai visi?", "Apakah semua warga memahami prioritas untuk mencapai visi?", "Apakah tujuan secara jelas menyatakan hasil aksi untuk mencapai misi?", "Apakah strategi/program kegiatan untuk mencapai misi realistis untuk dijalankan?"];
+const PROGRAM_KEGIATAN_EXAMPLES = [{
+  kategori: "Literasi",
+  nama: "Kelas literasi dan numerasi mingguan",
+  waktu: "Setiap Jumat, sepanjang semester"
+}, {
+  kategori: "Inovasi",
+  nama: "Lomba karya inovasi murid antar kelas",
+  waktu: "Satu kali setiap akhir semester"
+}, {
+  kategori: "Kemitraan",
+  nama: "Kunjungan/kemitraan dengan dunia usaha & industri setempat",
+  waktu: "Dua kali dalam tahun pelajaran 2026/2027"
+}, {
+  kategori: "Keterampilan",
+  nama: "Pelatihan keterampilan berbasis potensi lokal",
+  waktu: "Satu kali per semester"
+}, {
+  kategori: "Karakter",
+  nama: "Pembiasaan karakter/keagamaan harian",
+  waktu: "Setiap hari sebelum pembelajaran"
+}, {
+  kategori: "Evaluasi",
+  nama: "Forum refleksi & evaluasi program bersama warga sekolah",
+  waktu: "Setiap akhir semester"
+}, {
+  kategori: "Kepemimpinan",
+  nama: "Program kaderisasi kepemimpinan murid (OSIS/kelompok kelas)",
+  waktu: "Satu periode dalam tahun pelajaran 2026/2027"
+}, {
+  kategori: "Digital",
+  nama: "Pelatihan literasi digital & keamanan berinternet bagi murid",
+  waktu: "Dua kali per semester"
+}, {
+  kategori: "Kesehatan",
+  nama: "Program pembiasaan hidup sehat & aktivitas fisik rutin",
+  waktu: "Setiap minggu"
+}, {
+  kategori: "Lingkungan",
+  nama: "Aksi peduli lingkungan (bank sampah/penghijauan sekolah)",
+  waktu: "Satu kali per bulan"
+}, {
+  kategori: "Orang Tua",
+  nama: "Kelas parenting & komunikasi rutin dengan orang tua",
+  waktu: "Satu kali per semester"
+}, {
+  kategori: "Asesmen",
+  nama: "Supervisi & pendampingan pembelajaran oleh kepala sekolah",
+  waktu: "Dua kali per semester"
+}, {
+  kategori: "Kewirausahaan",
+  nama: "Proyek kewirausahaan murid berbasis produk/potensi lokal",
+  waktu: "Satu proyek per semester"
+}, {
+  kategori: "Inklusi",
+  nama: "Program pendampingan murid berkebutuhan khusus/tertinggal",
+  waktu: "Berkelanjutan sepanjang tahun pelajaran 2026/2027"
+}];
+const STEPS = [{
+  id: 0,
+  t: "Profil Sekolah",
+  s: "Data dasar & tahap kesiapan"
+}, {
+  id: 1,
+  t: "Analisis Karakteristik",
+  s: "Rapor, murid, pendidik, sarana"
+}, {
+  id: 2,
+  t: "Menjaring Aspirasi",
+  s: "Suara murid, pendidik, orang tua"
+}, {
+  id: 3,
+  t: "Merumuskan Visi",
+  s: "Menemukan benang merah"
+}, {
+  id: 4,
+  t: "Merumuskan Misi",
+  s: "Kalimat tindakan per indikator"
+}, {
+  id: 5,
+  t: "Merumuskan Tujuan",
+  s: "SMART + Evaluated + Reviewed"
+}, {
+  id: 6,
+  t: "Program Kegiatan",
+  s: "Operasionalisasi tiap tujuan"
+}, {
+  id: 7,
+  t: "Penyelarasan & Hasil",
+  s: "Cek akhir & dokumen final"
+}];
+const KARAKTERISTIK_FIELDS = [{
+  key: "rapor",
+  label: "Rapor Pendidikan",
+  color: "var(--gold)",
+  deskripsi: "Mutu dan hasil belajar, kompetensi dan kinerja pendidik dan tenaga kependidikan, mutu dan relevansi pembelajaran.",
+  examples: ["Capaian literasi membaik, namun numerasi masih di bawah kompetensi minimum", "Iklim keamanan sekolah tergolong baik, partisipasi murid dalam pembelajaran perlu ditingkatkan", "Kualitas pembelajaran cukup baik, kompetensi guru dalam asesmen formatif masih perlu penguatan", "Indeks karakter murid pada kategori berkembang, dimensi gotong royong jadi kekuatan utama", "Proporsi guru bersertifikat pendidik meningkat, distribusi guru mata pelajaran belum merata"]
+}, {
+  key: "murid",
+  label: "Kondisi dan Kebutuhan Murid",
+  color: "var(--terracotta)",
+  deskripsi: "Gambaran latar belakang, capaian belajar, minat, dan kebutuhan murid saat ini.",
+  examples: ["Sebagian besar murid berasal dari keluarga nelayan/petambak, waktu belajar di rumah terbatas", "Capaian belajar murid beragam, sebagian membutuhkan pendampingan literasi dasar", "Murid antusias pada kegiatan praktik, kurang tertarik pada pembelajaran satu arah", "Sebagian murid memerlukan dukungan psikososial akibat kondisi ekonomi keluarga", "Minat murid terhadap kegiatan seni, olahraga, dan kewirausahaan cukup tinggi"]
+}, {
+  key: "pendidik",
+  label: "Karakteristik Pendidik dan Tenaga Kependidikan",
+  color: "var(--teal)",
+  deskripsi: "Kualifikasi, pengalaman, kompetensi, dan semangat kolaborasi pendidik & tenaga kependidikan.",
+  examples: ["Mayoritas pendidik berpengalaman lebih dari 10 tahun, adaptasi teknologi digital masih terbatas", "Sebagian pendidik belum memenuhi kualifikasi linear dengan mata pelajaran yang diampu", "Semangat kolaborasi antar pendidik tinggi, aktif dalam komunitas belajar (KKG/MGMP)", "Jumlah tenaga kependidikan (TU, perpustakaan, BK) masih terbatas dibanding kebutuhan", "Pendidik memiliki kedekatan emosional yang baik dengan murid dan orang tua"]
+}, {
+  key: "sarana",
+  label: "Sarana dan Prasarana",
+  color: "#8B7FC7",
+  deskripsi: "Ketersediaan dan kondisi fasilitas belajar, keamanan, kesehatan, serta perangkat pendukung pembelajaran.",
+  examples: ["Ruang kelas memadai, akses internet dan perangkat digital masih terbatas", "Perpustakaan tersedia, koleksi buku belum diperbarui secara berkala", "Fasilitas olahraga dan kesenian belum lengkap untuk mendukung pengembangan bakat murid", "Lingkungan sekolah aman dan nyaman, beberapa fasilitas sanitasi perlu perbaikan", "Tersedia lahan untuk kegiatan praktik pertanian/perikanan sesuai potensi lokal"]
+}];
+
+/* ---------------- Claude API helper ---------------- */
+async function callClaudeJSON(systemText, userText) {
+  let response;
+  try {
+    response = await fetch("/api/claude", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        system: systemText + "\n\nPENTING: balas HANYA dengan JSON valid, tanpa teks pembuka, tanpa markdown, tanpa backtick.",
+        messages: [{ role: "user", content: userText }]
+      })
+    });
+  } catch (_networkErr) {
+    throw new Error("Tidak dapat menghubungi server. Periksa koneksi internet Anda.");
+  }
+  if (!response.ok) {
+    let msg = `Server menolak permintaan (kode ${response.status}).`;
+    try {
+      const errBody = await response.json();
+      if (errBody?.error?.message) msg = errBody.error.message;
+    } catch (_e) {}
+    throw new Error(msg);
+  }
+  const data = await response.json();
+  const text = (data.content || []).map(b => b.text || "").join("\n");
+  const clean = text.replace(/```json|```/g, "").trim();
+  try {
+    return JSON.parse(clean);
+  } catch (parseErr) {
+    throw new Error("Jawaban AI tidak dapat dibaca. Coba jalankan ulang.");
+  }
+}
+function buildDocumentModel(data) {
+  const misiFinal = Object.values(data.misi.byIndikator || {}).flatMap(v => v.dipilih || []);
+  const tujuanFinal = misiFinal.map(m => data.tujuan.byMisi[m] && data.tujuan.byMisi[m].tujuan || "").filter(Boolean);
+  const programFinal = tujuanFinal.map(t => ({
+    tujuan: t,
+    items: data.program.byTujuan[t] && data.program.byTujuan[t].items || []
+  }));
+  return {
+    misiFinal,
+    tujuanFinal,
+    programFinal
+  };
+}
+function triggerDownload(filename, blob) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  a.rel = "noopener";
+  a.style.position = "fixed";
+  a.style.opacity = "0";
+  a.style.pointerEvents = "none";
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => {
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }, 300);
+}
+
+/* ---------------- Small UI atoms ---------------- */
+function Btn({
+  children,
+  onClick,
+  variant = "primary",
+  small,
+  disabled
+}) {
+  return /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    className: `btn ${variant === "primary" ? "btn-primary" : "btn-ghost"} ${small ? "btn-sm" : ""}`,
+    onClick: onClick,
+    disabled: disabled
+  }, children);
+}
+function ThreadMerge() {
+  return /*#__PURE__*/React.createElement("div", {
+    className: "thread-merge"
+  }, /*#__PURE__*/React.createElement("svg", {
+    width: "220",
+    height: "54",
+    viewBox: "0 0 220 54",
+    fill: "none"
+  }, /*#__PURE__*/React.createElement("path", {
+    d: "M10 6 C 70 6, 90 27, 110 27",
+    stroke: "var(--terracotta)",
+    strokeWidth: "2",
+    fill: "none",
+    opacity: "0.85"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M10 27 C 70 27, 90 27, 110 27",
+    stroke: "var(--teal)",
+    strokeWidth: "2",
+    fill: "none",
+    opacity: "0.85"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M10 48 C 70 48, 90 27, 110 27",
+    stroke: "var(--gold)",
+    strokeWidth: "2",
+    fill: "none",
+    opacity: "0.85"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M110 27 C 150 27, 170 27, 210 27",
+    stroke: "var(--gold-soft)",
+    strokeWidth: "2.5",
+    fill: "none"
+  }), /*#__PURE__*/React.createElement("circle", {
+    cx: "110",
+    cy: "27",
+    r: "4",
+    fill: "var(--gold-soft)"
+  }), /*#__PURE__*/React.createElement("circle", {
+    cx: "210",
+    cy: "27",
+    r: "3",
+    fill: "var(--gold-soft)"
+  })));
+}
+function AIBlock({
+  title,
+  loading,
+  error,
+  onRun,
+  runLabel,
+  children
+}) {
+  return /*#__PURE__*/React.createElement("div", {
+    className: "ai-panel"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "ai-head"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "ai-title"
+  }, title), onRun && /*#__PURE__*/React.createElement(Btn, {
+    small: true,
+    onClick: onRun,
+    disabled: loading
+  }, loading ? "Memproses…" : runLabel)), loading && /*#__PURE__*/React.createElement("div", {
+    className: "loading-line"
+  }, "AI sedang menyusun draf berdasarkan panduan…"), error && /*#__PURE__*/React.createElement("div", {
+    className: "error-line"
+  }, "Terjadi kendala: ", error, ". Coba jalankan ulang."), children);
+}
+
+/* ---------------- Step 0: Profil Sekolah ---------------- */
+function StepProfil({
+  data,
+  setData,
+  next
+}) {
+  const d = data.profil;
+  const set = (k, v) => setData(prev => ({
+    ...prev,
+    profil: {
+      ...prev.profil,
+      [k]: v
+    }
+  }));
+  const canNext = d.nama.trim() && d.jenjang;
+  return /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h2", null, "Profil Satuan Pendidikan"), /*#__PURE__*/React.createElement("p", {
+    className: "lede"
+  }, "Data ini menentukan siapa saja yang perlu dilibatkan dalam perumusan visi, misi, dan tujuan, sesuai tahapan pada panduan."), /*#__PURE__*/React.createElement("div", {
+    className: "grid-2"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "field"
+  }, /*#__PURE__*/React.createElement("label", null, "Nama Satuan Pendidikan"), /*#__PURE__*/React.createElement("input", {
+    type: "text",
+    value: d.nama,
+    onChange: e => set("nama", e.target.value),
+    placeholder: "cth. SMP Negeri 2 Pelaihari"
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "field"
+  }, /*#__PURE__*/React.createElement("label", null, "Jenjang"), /*#__PURE__*/React.createElement("select", {
+    value: d.jenjang,
+    onChange: e => set("jenjang", e.target.value)
+  }, /*#__PURE__*/React.createElement("option", {
+    value: ""
+  }, "Pilih jenjang"), /*#__PURE__*/React.createElement("option", null, "PAUD"), /*#__PURE__*/React.createElement("option", null, "SD/MI"), /*#__PURE__*/React.createElement("option", null, "SMP/MTs"), /*#__PURE__*/React.createElement("option", null, "SMA/MA"), /*#__PURE__*/React.createElement("option", null, "SMK/MAK"), /*#__PURE__*/React.createElement("option", null, "SLB")))), /*#__PURE__*/React.createElement("div", {
+    className: "field"
+  }, /*#__PURE__*/React.createElement("label", null, "Kekhasan / Konteks Daerah (ringkas)"), /*#__PURE__*/React.createElement("textarea", {
+    value: d.kekhasan,
+    onChange: e => set("kekhasan", e.target.value),
+    placeholder: "cth. Wilayah pesisir, sebagian besar orang tua nelayan/petambak, akses internet terbatas, kuat pada nilai kegotongroyongan…"
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "example-row"
+  }, KEKHASAN_EXAMPLES.map((ex, i) => /*#__PURE__*/React.createElement("span", {
+    key: i,
+    className: "example-chip",
+    onClick: () => set("kekhasan", d.kekhasan ? `${d.kekhasan}; ${ex}` : ex)
+  }, "+ ", ex))), /*#__PURE__*/React.createElement("div", {
+    className: "hint"
+  }, "Opsional, tapi membantu AI membuat draf visi yang kontekstual — bukan kalimat generik. Klik contoh di atas untuk menambahkannya.")), /*#__PURE__*/React.createElement("div", {
+    className: "field"
+  }, /*#__PURE__*/React.createElement("label", null, "Tahap Kesiapan Satuan Pendidikan"), /*#__PURE__*/React.createElement("div", {
+    className: "pill-group"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: `pill ${d.tahap === "siap" ? "selected" : ""}`,
+    onClick: () => set("tahap", "siap"),
+    style: {
+      cursor: "pointer"
+    }
+  }, "Tahap Awal / Siap — libatkan murid, pendidik & tendik, orang tua"), /*#__PURE__*/React.createElement("div", {
+    className: `pill ${d.tahap === "mahir" ? "selected" : ""}`,
+    onClick: () => set("tahap", "mahir"),
+    style: {
+      cursor: "pointer"
+    }
+  }, "Tahap Berkembang / Mahir — tambah alumni, mitra dunia kerja, dinas pendidikan"))), /*#__PURE__*/React.createElement("div", {
+    className: "actions-row"
+  }, /*#__PURE__*/React.createElement("span", null), /*#__PURE__*/React.createElement("div", {
+    className: "right"
+  }, /*#__PURE__*/React.createElement(Btn, {
+    onClick: next,
+    disabled: !canNext
+  }, "Lanjut ke Analisis Karakteristik →"))));
+}
+
+/* ---------------- Step 1: Aspirasi ---------------- */
+/* ---------------- Step 1: Analisis Karakteristik ---------------- */
+function StepKarakteristik({
+  data,
+  setData,
+  next,
+  prev
+}) {
+  const setField = (key, val) => setData(prev => ({
+    ...prev,
+    karakteristik: {
+      ...prev.karakteristik,
+      [key]: val
+    }
+  }));
+  const addExample = (key, ex) => {
+    const current = data.karakteristik[key] || "";
+    setField(key, current ? `${current}; ${ex}` : ex);
+  };
+  const filled = KARAKTERISTIK_FIELDS.filter(f => (data.karakteristik[f.key] || "").trim().length > 0).length;
+  return /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h2", null, "Analisis Karakteristik Satuan Pendidikan"), /*#__PURE__*/React.createElement("p", {
+    className: "lede"
+  }, "Sesuai Komponen 1 panduan, data ini menjadi landasan dalam merumuskan visi, misi, dan tujuan. Isi ringkas tiap aspek, atau klik contoh sebagai titik awal lalu sesuaikan dengan kondisi nyata."), KARAKTERISTIK_FIELDS.map(f => /*#__PURE__*/React.createElement("div", {
+    key: f.key,
+    className: "stakeholder-card",
+    style: {
+      "--sh-color": f.color
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "head"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "swatch"
+  }), /*#__PURE__*/React.createElement("span", {
+    className: "name"
+  }, f.label)), /*#__PURE__*/React.createElement("div", {
+    className: "qs"
+  }, f.deskripsi), /*#__PURE__*/React.createElement("textarea", {
+    value: data.karakteristik[f.key] || "",
+    onChange: e => setField(f.key, e.target.value),
+    placeholder: `Ringkasan ${f.label.toLowerCase()}…`
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "example-row"
+  }, f.examples.map((ex, i) => /*#__PURE__*/React.createElement("span", {
+    key: i,
+    className: "example-chip",
+    onClick: () => addExample(f.key, ex)
+  }, "+ ", ex))))), /*#__PURE__*/React.createElement("div", {
+    className: "actions-row"
+  }, /*#__PURE__*/React.createElement(Btn, {
+    variant: "ghost",
+    onClick: prev
+  }, "← Kembali"), /*#__PURE__*/React.createElement("div", {
+    className: "right"
+  }, /*#__PURE__*/React.createElement(Btn, {
+    onClick: next,
+    disabled: filled < 2
+  }, "Lanjut ke Menjaring Aspirasi →"))), filled < 2 && /*#__PURE__*/React.createElement("div", {
+    className: "hint",
+    style: {
+      marginTop: 10
+    }
+  }, "Isi minimal 2 aspek untuk melanjutkan."));
+}
+
+/* ---------------- Step 2: Aspirasi ---------------- */
+function StepAspirasi({
+  data,
+  setData,
+  next,
+  prev
+}) {
+  const groups = data.profil.tahap === "mahir" ? [...STAKEHOLDERS_BASE, ...STAKEHOLDERS_MAHIR] : STAKEHOLDERS_BASE;
+  const setAnswer = (gkey, qIdx, val) => setData(prev => ({
+    ...prev,
+    aspirasi: {
+      ...prev.aspirasi,
+      [gkey]: {
+        ...(prev.aspirasi[gkey] || {}),
+        [qIdx]: val
+      }
+    }
+  }));
+  const addExample = (gkey, qIdx, ex) => {
+    const current = data.aspirasi[gkey] && data.aspirasi[gkey][qIdx] || "";
+    setAnswer(gkey, qIdx, current ? `${current}; ${ex}` : ex);
+  };
+  const groupHasAnswer = g => {
+    const ans = data.aspirasi[g.key] || {};
+    return g.qs.some((_, i) => (ans[i] || "").trim().length > 0);
+  };
+  const filled = groups.filter(groupHasAnswer).length;
+  return /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h2", null, "Menjaring Aspirasi Warga Satuan Pendidikan"), /*#__PURE__*/React.createElement("p", {
+    className: "lede"
+  }, "Jawab tiap pertanyaan pemantik berdasarkan hasil wawancara/survei/FGD, atau klik contoh jawaban sebagai titik awal lalu sesuaikan dengan kondisi nyata di satuan pendidikan Bapak/Ibu."), groups.map(g => /*#__PURE__*/React.createElement("div", {
+    key: g.key,
+    className: "stakeholder-card",
+    style: {
+      "--sh-color": g.color
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "head"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "swatch"
+  }), /*#__PURE__*/React.createElement("span", {
+    className: "name"
+  }, g.nama)), g.qs.map((q, qi) => /*#__PURE__*/React.createElement("div", {
+    key: qi,
+    className: "question-block"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "q-text"
+  }, q.text), /*#__PURE__*/React.createElement("textarea", {
+    value: data.aspirasi[g.key] && data.aspirasi[g.key][qi] || "",
+    onChange: e => setAnswer(g.key, qi, e.target.value),
+    placeholder: "Rangkuman jawaban dari kelompok ini…"
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "example-row"
+  }, q.examples.map((ex, i) => /*#__PURE__*/React.createElement("span", {
+    key: i,
+    className: "example-chip",
+    onClick: () => addExample(g.key, qi, ex)
+  }, "+ ", ex))))))), /*#__PURE__*/React.createElement("div", {
+    className: "actions-row"
+  }, /*#__PURE__*/React.createElement(Btn, {
+    variant: "ghost",
+    onClick: prev
+  }, "← Kembali"), /*#__PURE__*/React.createElement("div", {
+    className: "right"
+  }, /*#__PURE__*/React.createElement(Btn, {
+    onClick: next,
+    disabled: filled < 2
+  }, "Lanjut ke Merumuskan Visi →"))), filled < 2 && /*#__PURE__*/React.createElement("div", {
+    className: "hint",
+    style: {
+      marginTop: 10
+    }
+  }, "Isi minimal 2 kelompok warga untuk melanjutkan."));
+}
+
+/* ---------------- Step 2: Visi ---------------- */
+function StepVisi({
+  data,
+  setData,
+  next,
+  prev
+}) {
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+  const [draft, setDraft] = useState(data.visi.aiDraft);
+  const run = async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const aspirasiText = Object.entries(data.aspirasi).filter(([, v]) => v && Object.values(v).some(a => a && a.trim())).map(([k, v]) => `${k}: ${Object.values(v).filter(a => a && a.trim()).join(" | ")}`).join("\n\n");
+      const karakteristikText = KARAKTERISTIK_FIELDS.filter(f => (data.karakteristik[f.key] || "").trim()).map(f => `${f.label}: ${data.karakteristik[f.key]}`).join("\n");
+      const user = `Konteks satuan pendidikan: ${data.profil.nama} (${data.profil.jenjang}). Kekhasan daerah: ${data.profil.kekhasan || "tidak dicantumkan"}.
+
+Analisis Karakteristik Satuan Pendidikan (landasan visi):
+${karakteristikText || "tidak dicantumkan"}
+
+Aspirasi warga satuan pendidikan yang sudah dikumpulkan:
+${aspirasiText}
+
+Tugas: (1) temukan 3-5 benang merah/persamaan harapan dari aspirasi di atas, (2) ubah benang merah tersebut menjadi 3-5 indikator pencapaian visi yang ringkas, (3) susun 3 opsi kalimat visi (masing-masing satu kalimat, singkat, memenuhi kriteria panduan), (4) untuk tiap opsi, buat SATU akronim SINGKAT (4-6 huruf saja) yang diambil LANGSUNG dari huruf awal kata-kata kunci yang benar-benar ada di dalam kalimat visi tersebut (bukan kata baru di luar kalimat) — tulis kepanjangan tiap huruf hanya dengan 1 kata saja (bukan frasa), format "AKRONIM: Kata1, Kata2, Kata3". Balas JSON dengan struktur: {"benangMerah": ["..."], "indikator": ["..."], "opsiVisi": [{"kalimat":"...", "akronim":"CERIA: Cerdas, Empati, Religius, Inovatif, Adaptif"}, ...tepat 3 item]}`;
+      const result = await callClaudeJSON(PANDUAN_CONTEXT, user);
+      setDraft(result);
+      setData(prev => ({
+        ...prev,
+        visi: {
+          ...prev.visi,
+          aiDraft: result
+        }
+      }));
+    } catch (e) {
+      setError(e.message || "gagal memproses");
+    }
+    setLoading(false);
+  };
+  const pick = opsi => {
+    setData(prev => ({
+      ...prev,
+      visi: {
+        ...prev.visi,
+        kalimat: opsi.kalimat,
+        akronim: opsi.akronim,
+        indikator: draft ? draft.indikator : prev.visi.indikator
+      }
+    }));
+  };
+  const editKalimat = v => setData(prev => ({
+    ...prev,
+    visi: {
+      ...prev.visi,
+      kalimat: v
+    }
+  }));
+  const editAkronim = v => setData(prev => ({
+    ...prev,
+    visi: {
+      ...prev.visi,
+      akronim: v
+    }
+  }));
+  return /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h2", null, "Merumuskan Visi"), /*#__PURE__*/React.createElement("p", {
+    className: "lede"
+  }, "AI membantu menemukan benang merah dari aspirasi murid, pendidik, dan orang tua — sesuai proses pada panduan — lalu menyusun opsi kalimat visi untuk Bapak/Ibu pilih dan sunting."), /*#__PURE__*/React.createElement(ThreadMerge, null), /*#__PURE__*/React.createElement(AIBlock, {
+    title: "Bantuan AI · Menemukan Benang Merah",
+    loading: loading,
+    error: error,
+    onRun: run,
+    runLabel: draft ? "Jalankan Ulang" : "Jalankan Analisis"
+  }, draft && /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 6
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 12.5,
+      color: "var(--ink-dim)",
+      marginBottom: 10
+    }
+  }, /*#__PURE__*/React.createElement("strong", {
+    style: {
+      color: "var(--gold-soft)"
+    }
+  }, "Benang merah ditemukan:"), " ", draft.benangMerah.join(" · ")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginBottom: 14
+    }
+  }, draft.indikator.map((it, i) => /*#__PURE__*/React.createElement("span", {
+    key: i,
+    className: "indikator-chip"
+  }, it))), draft.opsiVisi.map((opsi, i) => /*#__PURE__*/React.createElement("div", {
+    key: i,
+    className: `option-card ${data.visi.kalimat === opsi.kalimat ? "selected" : ""}`,
+    onClick: () => pick(opsi)
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "qtext"
+  }, "\"", opsi.kalimat, "\""), opsi.akronim && /*#__PURE__*/React.createElement("div", {
+    className: "akronim-tag"
+  }, opsi.akronim))))), /*#__PURE__*/React.createElement("div", {
+    className: "field",
+    style: {
+      marginTop: 20
+    }
+  }, /*#__PURE__*/React.createElement("label", null, "Kalimat Visi Final (dapat disunting)"), /*#__PURE__*/React.createElement("textarea", {
+    value: data.visi.kalimat,
+    onChange: e => editKalimat(e.target.value),
+    placeholder: "Pilih salah satu opsi di atas atau tulis sendiri…"
+  }), /*#__PURE__*/React.createElement("ul", {
+    className: "criteria-list"
+  }, /*#__PURE__*/React.createElement("li", null, /*#__PURE__*/React.createElement("span", {
+    className: `mark ${data.visi.kalimat ? "ok" : "warn"}`
+  }, data.visi.kalimat ? "✓" : "!"), " Menggambarkan masa depan yang ingin dicapai satuan pendidikan"), /*#__PURE__*/React.createElement("li", null, /*#__PURE__*/React.createElement("span", {
+    className: `mark ${data.visi.kalimat ? "ok" : "warn"}`
+  }, data.visi.kalimat ? "✓" : "!"), " Memberi arahan serta motivasi bagi warga sekolah"), /*#__PURE__*/React.createElement("li", null, /*#__PURE__*/React.createElement("span", {
+    className: `mark ${data.visi.kalimat ? "ok" : "warn"}`
+  }, data.visi.kalimat ? "✓" : "!"), " Realistis, kredibel, atraktif, singkat, berpusat pada murid"))), /*#__PURE__*/React.createElement("div", {
+    className: "field"
+  }, /*#__PURE__*/React.createElement("label", null, "Akronim Visi (opsional, dapat disunting)"), /*#__PURE__*/React.createElement("input", {
+    type: "text",
+    value: data.visi.akronim || "",
+    onChange: e => editAkronim(e.target.value),
+    placeholder: "cth. CERIA: Cerdas, Empati, Religius, Inovatif, Adaptif"
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "hint"
+  }, "Akronim singkat (4-6 huruf) diambil dari kata-kata kunci yang ada di kalimat visi, agar mudah diingat dan disosialisasikan ke seluruh warga satuan pendidikan.")), /*#__PURE__*/React.createElement("div", {
+    className: "actions-row"
+  }, /*#__PURE__*/React.createElement(Btn, {
+    variant: "ghost",
+    onClick: prev
+  }, "← Kembali"), /*#__PURE__*/React.createElement("div", {
+    className: "right"
+  }, /*#__PURE__*/React.createElement(Btn, {
+    onClick: next,
+    disabled: !data.visi.kalimat.trim()
+  }, "Lanjut ke Merumuskan Misi →"))));
+}
+
+/* ---------------- Step 3: Misi ---------------- */
+function StepMisi({
+  data,
+  setData,
+  next,
+  prev
+}) {
+  const indikatorList = data.visi.aiDraft ? data.visi.aiDraft.indikator : [];
+  const [loadingIdx, setLoadingIdx] = useState(null);
+  const [error, setError] = useState(null);
+  const misiMap = data.misi.byIndikator || {};
+  const runFor = async (indikator, idx) => {
+    setLoadingIdx(idx);
+    setError(null);
+    try {
+      const user = `Visi satuan pendidikan: "${data.visi.kalimat}". Indikator visi yang sedang dijabarkan: "${indikator}".
+Tugas: susun 2-3 opsi kalimat misi (kalimat tindakan/kata kerja aktif, BUKAN kalimat keadaan) yang menjabarkan indikator visi ini. Balas JSON: {"opsiMisi": ["...","..."]}`;
+      const result = await callClaudeJSON(PANDUAN_CONTEXT, user);
+      setData(prev => ({
+        ...prev,
+        misi: {
+          ...prev.misi,
+          byIndikator: {
+            ...prev.misi.byIndikator,
+            [indikator]: {
+              opsi: result.opsiMisi,
+              dipilih: prev.misi.byIndikator[indikator]?.dipilih || []
+            }
+          }
+        }
+      }));
+    } catch (e) {
+      setError(e.message || "gagal memproses");
+    }
+    setLoadingIdx(null);
+  };
+  const toggle = (indikator, kalimat) => {
+    setData(prev => {
+      const cur = prev.misi.byIndikator[indikator] || {
+        opsi: [],
+        dipilih: []
+      };
+      const already = cur.dipilih.includes(kalimat);
+      const dipilih = already ? cur.dipilih.filter(k => k !== kalimat) : [...cur.dipilih, kalimat];
+      return {
+        ...prev,
+        misi: {
+          ...prev.misi,
+          byIndikator: {
+            ...prev.misi.byIndikator,
+            [indikator]: {
+              ...cur,
+              dipilih
+            }
+          }
+        }
+      };
+    });
+  };
+  const totalDipilih = Object.values(misiMap).reduce((n, v) => n + (v.dipilih?.length || 0), 0);
+  if (indikatorList.length === 0) {
+    return /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h2", null, "Merumuskan Misi"), /*#__PURE__*/React.createElement("p", {
+      className: "empty-note"
+    }, "Belum ada indikator visi. Kembali ke langkah \"Merumuskan Visi\" dan jalankan analisis AI terlebih dahulu."), /*#__PURE__*/React.createElement("div", {
+      className: "actions-row"
+    }, /*#__PURE__*/React.createElement(Btn, {
+      variant: "ghost",
+      onClick: prev
+    }, "← Kembali"), /*#__PURE__*/React.createElement("span", null)));
+  }
+  return /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h2", null, "Merumuskan Misi"), /*#__PURE__*/React.createElement("p", {
+    className: "lede"
+  }, "Untuk setiap indikator visi, susun kalimat misi berupa tindakan nyata. Satu indikator visi dapat dijabarkan menjadi 1–3 kalimat misi."), indikatorList.map((ind, idx) => /*#__PURE__*/React.createElement("div", {
+    key: idx,
+    className: "misi-block"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "src"
+  }, "DARI INDIKATOR VISI"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: "var(--serif)",
+      fontSize: 16,
+      marginBottom: 12
+    }
+  }, ind), /*#__PURE__*/React.createElement(AIBlock, {
+    title: "Bantuan AI · Draf Kalimat Misi",
+    loading: loadingIdx === idx,
+    error: error,
+    onRun: () => runFor(ind, idx),
+    runLabel: misiMap[ind] ? "Jalankan Ulang" : "Susun Draf Misi"
+  }, misiMap[ind] && misiMap[ind].opsi.map((opsi, i) => /*#__PURE__*/React.createElement("div", {
+    key: i,
+    className: `option-card ${misiMap[ind].dipilih.includes(opsi) ? "selected" : ""}`,
+    onClick: () => toggle(ind, opsi)
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "qtext",
+    style: {
+      fontSize: 14.5
+    }
+  }, opsi)))))), /*#__PURE__*/React.createElement("div", {
+    className: "actions-row"
+  }, /*#__PURE__*/React.createElement(Btn, {
+    variant: "ghost",
+    onClick: prev
+  }, "← Kembali"), /*#__PURE__*/React.createElement("div", {
+    className: "right"
+  }, /*#__PURE__*/React.createElement(Btn, {
+    onClick: next,
+    disabled: totalDipilih === 0
+  }, "Lanjut ke Merumuskan Tujuan →"))), totalDipilih === 0 && /*#__PURE__*/React.createElement("div", {
+    className: "hint",
+    style: {
+      marginTop: 10
+    }
+  }, "Pilih minimal satu kalimat misi untuk melanjutkan."));
+}
+
+/* ---------------- Step 4: Tujuan ---------------- */
+function StepTujuan({
+  data,
+  setData,
+  next,
+  prev
+}) {
+  const misiFinal = Object.values(data.misi.byIndikator || {}).flatMap(v => v.dipilih || []);
+  const [loadingIdx, setLoadingIdx] = useState(null);
+  const [error, setError] = useState(null);
+  const tujuanMap = data.tujuan.byMisi || {};
+  const runFor = async (misi, idx) => {
+    setLoadingIdx(idx);
+    setError(null);
+    try {
+      const user = `Visi: "${data.visi.kalimat}". Kalimat misi yang sedang diterjemahkan: "${misi}".
+Tugas: susun 1 kalimat tujuan yang menerjemahkan misi ini menjadi aksi spesifik & terukur mengikuti prinsip SMART+ER, serta tandai 1-2 dimensi profil lulusan yang paling relevan dari daftar ini: ${DIMENSI_PROFIL.join(", ")}.
+Balas JSON: {"tujuan": "...", "dimensi": ["...","..."]}`;
+      const result = await callClaudeJSON(PANDUAN_CONTEXT, user);
+      setData(prev => ({
+        ...prev,
+        tujuan: {
+          ...prev.tujuan,
+          byMisi: {
+            ...prev.tujuan.byMisi,
+            [misi]: result
+          }
+        }
+      }));
+    } catch (e) {
+      setError(e.message || "gagal memproses");
+    }
+    setLoadingIdx(null);
+  };
+  const editTujuan = (misi, val) => {
+    setData(prev => ({
+      ...prev,
+      tujuan: {
+        ...prev.tujuan,
+        byMisi: {
+          ...prev.tujuan.byMisi,
+          [misi]: {
+            ...prev.tujuan.byMisi[misi],
+            tujuan: val
+          }
+        }
+      }
+    }));
+  };
+  const totalTujuan = Object.values(tujuanMap).filter(v => v && v.tujuan && v.tujuan.trim()).length;
+  if (misiFinal.length === 0) {
+    return /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h2", null, "Merumuskan Tujuan"), /*#__PURE__*/React.createElement("p", {
+      className: "empty-note"
+    }, "Belum ada kalimat misi terpilih. Kembali ke langkah \"Merumuskan Misi\"."), /*#__PURE__*/React.createElement("div", {
+      className: "actions-row"
+    }, /*#__PURE__*/React.createElement(Btn, {
+      variant: "ghost",
+      onClick: prev
+    }, "← Kembali"), /*#__PURE__*/React.createElement("span", null)));
+  }
+  return /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h2", null, "Merumuskan Tujuan"), /*#__PURE__*/React.createElement("p", {
+    className: "lede"
+  }, "Setiap kalimat misi diterjemahkan menjadi tujuan yang spesifik, terukur, dan berjangka waktu (SMART), serta ditinjau dan dievaluasi berkala (+ER), sekaligus dikaitkan dengan Delapan Dimensi Profil Lulusan."), misiFinal.map((misi, idx) => /*#__PURE__*/React.createElement("div", {
+    key: idx,
+    className: "tujuan-block"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "src"
+  }, "DARI MISI"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 14.5,
+      marginBottom: 12,
+      color: "var(--ink-dim)"
+    }
+  }, misi), /*#__PURE__*/React.createElement(AIBlock, {
+    title: "Bantuan AI · Draf Tujuan SMART+ER",
+    loading: loadingIdx === idx,
+    error: error,
+    onRun: () => runFor(misi, idx),
+    runLabel: tujuanMap[misi] ? "Jalankan Ulang" : "Susun Draf Tujuan"
+  }, tujuanMap[misi] && /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 6
+    }
+  }, /*#__PURE__*/React.createElement("textarea", {
+    value: tujuanMap[misi].tujuan,
+    onChange: e => editTujuan(misi, e.target.value)
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 8
+    }
+  }, (tujuanMap[misi].dimensi || []).map((d, i) => /*#__PURE__*/React.createElement("span", {
+    key: i,
+    className: "dim-tag"
+  }, d))))))), /*#__PURE__*/React.createElement("div", {
+    className: "actions-row"
+  }, /*#__PURE__*/React.createElement(Btn, {
+    variant: "ghost",
+    onClick: prev
+  }, "← Kembali"), /*#__PURE__*/React.createElement("div", {
+    className: "right"
+  }, /*#__PURE__*/React.createElement(Btn, {
+    onClick: next,
+    disabled: totalTujuan === 0
+  }, "Lanjut ke Program Kegiatan →"))));
+}
+
+/* ---------------- Step 5: Program Kegiatan ---------------- */
+function StepProgram({
+  data,
+  setData,
+  next,
+  prev
+}) {
+  const misiFinal = Object.values(data.misi.byIndikator || {}).flatMap(v => v.dipilih || []);
+  const tujuanFinal = misiFinal.map(m => data.tujuan.byMisi[m] && data.tujuan.byMisi[m].tujuan || "").filter(Boolean);
+  const [loadingIdx, setLoadingIdx] = useState(null);
+  const [error, setError] = useState(null);
+  const [formNama, setFormNama] = useState({});
+  const [formWaktu, setFormWaktu] = useState({});
+  const programMap = data.program.byTujuan || {};
+  const getItems = t => programMap[t] && programMap[t].items || [];
+  const addItem = (t, item) => {
+    if (!item.nama.trim()) return;
+    setData(prev => {
+      const cur = prev.program.byTujuan[t] || {
+        items: [],
+        aiOpsi: []
+      };
+      return {
+        ...prev,
+        program: {
+          ...prev.program,
+          byTujuan: {
+            ...prev.program.byTujuan,
+            [t]: {
+              ...cur,
+              items: [...cur.items, item]
+            }
+          }
+        }
+      };
+    });
+  };
+  const removeItem = (t, idx) => {
+    setData(prev => {
+      const cur = prev.program.byTujuan[t] || {
+        items: [],
+        aiOpsi: []
+      };
+      return {
+        ...prev,
+        program: {
+          ...prev.program,
+          byTujuan: {
+            ...prev.program.byTujuan,
+            [t]: {
+              ...cur,
+              items: cur.items.filter((_, i) => i !== idx)
+            }
+          }
+        }
+      };
+    });
+  };
+  const runFor = async (t, idx) => {
+    setLoadingIdx(idx);
+    setError(null);
+    try {
+      const misiTerkait = Object.entries(data.misi.byIndikator || {}).find(([, v]) => (v.dipilih || []).some(m => (data.tujuan.byMisi[m] || {}).tujuan === t));
+      const misiText = misiTerkait ? misiTerkait[0] : "";
+      const user = `Konteks satuan pendidikan: ${data.profil.nama || "-"} (${data.profil.jenjang || "-"}). Kekhasan daerah: ${data.profil.kekhasan || "tidak dicantumkan"}.
+Visi: "${data.visi.kalimat}".
+Indikator visi terkait: "${misiText}".
+Kalimat tujuan yang akan dirancang program kegiatannya: "${t}".
+
+Tugas: rancang 4 opsi program kegiatan konkret, spesifik, dan realistis untuk mencapai tujuan ini — pertimbangkan kekhasan daerah agar tidak generik. Untuk tiap opsi berikan: nama program (singkat), deskripsi (maks 12 kata, tindakan konkret yang dilakukan), waktu pelaksanaan yang jelas (Time-bound), dan sasaran/indikator keberhasilan (maks 10 kata, Measurable). Balas JSON HANYA: {"opsi":[{"nama":"...","deskripsi":"...","waktu":"...","sasaran":"..."}, ...tepat 4 item]}`;
+      const result = await callClaudeJSON(PANDUAN_CONTEXT, user);
+      setData(prev => {
+        const cur = prev.program.byTujuan[t] || {
+          items: [],
+          aiOpsi: []
+        };
+        return {
+          ...prev,
+          program: {
+            ...prev.program,
+            byTujuan: {
+              ...prev.program.byTujuan,
+              [t]: {
+                ...cur,
+                aiOpsi: result.opsi
+              }
+            }
+          }
+        };
+      });
+    } catch (e) {
+      setError(e.message || "gagal memproses");
+    }
+    setLoadingIdx(null);
+  };
+  const totalProgram = Object.values(programMap).reduce((n, v) => n + (v.items || []).length, 0);
+  if (tujuanFinal.length === 0) {
+    return /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h2", null, "Program Kegiatan"), /*#__PURE__*/React.createElement("p", {
+      className: "empty-note"
+    }, "Belum ada kalimat tujuan. Kembali ke langkah \"Merumuskan Tujuan\"."), /*#__PURE__*/React.createElement("div", {
+      className: "actions-row"
+    }, /*#__PURE__*/React.createElement(Btn, {
+      variant: "ghost",
+      onClick: prev
+    }, "← Kembali"), /*#__PURE__*/React.createElement("span", null)));
+  }
+  return /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h2", null, "Program Kegiatan"), /*#__PURE__*/React.createElement("p", {
+    className: "lede"
+  }, "Setiap kalimat tujuan diturunkan menjadi program kegiatan yang konkret dan berjadwal. Gunakan AI untuk merancang draf program yang relevan dengan konteks sekolah Bapak/Ibu, atau pilih dari contoh umum di bawah — inilah yang akan disusun manajemen satuan pendidikan menjadi program kerja, direfleksikan dan dievaluasi berkala."), tujuanFinal.map((t, idx) => /*#__PURE__*/React.createElement("div", {
+    key: idx,
+    className: "tujuan-block"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "src"
+  }, "DARI TUJUAN"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 14.5,
+      marginBottom: 12,
+      color: "var(--ink-dim)"
+    }
+  }, t), getItems(t).length > 0 && /*#__PURE__*/React.createElement("ul", {
+    style: {
+      listStyle: "none",
+      padding: 0,
+      margin: "0 0 14px"
+    }
+  }, getItems(t).map((it, i) => /*#__PURE__*/React.createElement("li", {
+    key: i,
+    className: "program-item"
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("strong", null, it.nama), /*#__PURE__*/React.createElement("span", {
+    className: "waktu-tag"
+  }, it.waktu)), it.deskripsi && /*#__PURE__*/React.createElement("div", {
+    className: "program-sub"
+  }, it.deskripsi), it.sasaran && /*#__PURE__*/React.createElement("div", {
+    className: "program-sub"
+  }, /*#__PURE__*/React.createElement("em", null, "Sasaran:"), " ", it.sasaran)), /*#__PURE__*/React.createElement("span", {
+    className: "remove-x",
+    onClick: () => removeItem(t, i)
+  }, "Hapus")))), /*#__PURE__*/React.createElement("div", {
+    className: "program-form"
+  }, /*#__PURE__*/React.createElement("input", {
+    type: "text",
+    placeholder: "Nama program kegiatan",
+    value: formNama[t] || "",
+    onChange: e => setFormNama(p => ({
+      ...p,
+      [t]: e.target.value
+    }))
+  }), /*#__PURE__*/React.createElement("input", {
+    type: "text",
+    placeholder: "Waktu pelaksanaan",
+    value: formWaktu[t] || "",
+    onChange: e => setFormWaktu(p => ({
+      ...p,
+      [t]: e.target.value
+    }))
+  }), /*#__PURE__*/React.createElement(Btn, {
+    small: true,
+    onClick: () => {
+      addItem(t, {
+        nama: formNama[t] || "",
+        waktu: formWaktu[t] || "—"
+      });
+      setFormNama(p => ({
+        ...p,
+        [t]: ""
+      }));
+      setFormWaktu(p => ({
+        ...p,
+        [t]: ""
+      }));
+    }
+  }, "+ Tambah")), /*#__PURE__*/React.createElement("div", {
+    className: "example-row",
+    style: {
+      marginTop: 10
+    }
+  }, PROGRAM_KEGIATAN_EXAMPLES.map((ex, i) => /*#__PURE__*/React.createElement("span", {
+    key: i,
+    className: "example-chip",
+    onClick: () => addItem(t, {
+      nama: ex.nama,
+      waktu: ex.waktu
+    })
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "chip-kat"
+  }, ex.kategori), " ", ex.nama))), /*#__PURE__*/React.createElement(AIBlock, {
+    title: "Bantuan AI · Rancang Draf Program Kegiatan",
+    loading: loadingIdx === idx,
+    error: error,
+    onRun: () => runFor(t, idx),
+    runLabel: programMap[t] && programMap[t].aiOpsi.length ? "Jalankan Ulang" : "Rancang 4 Opsi Program"
+  }, programMap[t] && programMap[t].aiOpsi && programMap[t].aiOpsi.length > 0 && /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 6
+    }
+  }, programMap[t].aiOpsi.map((op, i) => /*#__PURE__*/React.createElement("div", {
+    key: i,
+    className: "option-card",
+    onClick: () => addItem(t, op)
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "qtext",
+    style: {
+      fontSize: 14.5
+    }
+  }, op.nama, " ", /*#__PURE__*/React.createElement("span", {
+    className: "waktu-tag"
+  }, op.waktu)), op.deskripsi && /*#__PURE__*/React.createElement("div", {
+    className: "option-sub"
+  }, op.deskripsi), op.sasaran && /*#__PURE__*/React.createElement("div", {
+    className: "option-sub"
+  }, /*#__PURE__*/React.createElement("em", null, "Sasaran:"), " ", op.sasaran))))))), /*#__PURE__*/React.createElement("div", {
+    className: "actions-row"
+  }, /*#__PURE__*/React.createElement(Btn, {
+    variant: "ghost",
+    onClick: prev
+  }, "← Kembali"), /*#__PURE__*/React.createElement("div", {
+    className: "right"
+  }, /*#__PURE__*/React.createElement(Btn, {
+    onClick: next,
+    disabled: totalProgram === 0
+  }, "Lanjut ke Penyelarasan & Hasil →"))), totalProgram === 0 && /*#__PURE__*/React.createElement("div", {
+    className: "hint",
+    style: {
+      marginTop: 10
+    }
+  }, "Tambahkan minimal satu program kegiatan untuk melanjutkan."));
+}
+
+/* ---------------- Step 6: Penyelarasan & Hasil ---------------- */
+function StepFinal({
+  data,
+  setData,
+  prev
+}) {
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+  const [copyState, setCopyState] = useState("idle");
+  const {
+    misiFinal,
+    tujuanFinal,
+    programFinal
+  } = buildDocumentModel(data);
+  const check = data.penyelarasan;
+  const run = async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const programText = programFinal.map(p => `${p.tujuan} -> ${p.items.map(it => `${it.nama} (${it.waktu})`).join("; ") || "belum ada program"}`).join("\n");
+      const user = `Dokumen yang telah disusun:
+VISI: "${data.visi.kalimat}"
+MISI: ${misiFinal.map((m, i) => `(${i + 1}) ${m}`).join(" ")}
+TUJUAN: ${tujuanFinal.map((t, i) => `(${i + 1}) ${t}`).join(" ")}
+PROGRAM KEGIATAN per tujuan:
+${programText}
+
+Daftar 7 pertanyaan penyelarasan (jawab sesuai urutan ini):
+${PENYELARASAN_QUESTIONS.map((q, i) => `${i + 1}. ${q}`).join("\n")}
+
+Tugas: untuk tiap pertanyaan di atas (urut sesuai nomor, jangan diulang teksnya), berikan status terpenuhi (true/false) dan catatan SANGAT singkat (maksimal 10 kata). Balas JSON HANYA berisi: {"hasil":[{"terpenuhi":true,"catatan":"..."}, ...tepat 7 item sesuai urutan], "catatanUmum":"maksimal 15 kata"}`;
+      const result = await callClaudeJSON(PANDUAN_CONTEXT, user);
+      setData(prev => ({
+        ...prev,
+        penyelarasan: result
+      }));
+    } catch (e) {
+      setError(e.message || "gagal memproses");
+    }
+    setLoading(false);
+  };
+  const buildPlainText = () => [`VISI, MISI, TUJUAN, DAN PROGRAM KEGIATAN`, data.profil.nama, `Jenjang: ${data.profil.jenjang}`, "", "VISI", data.visi.kalimat, ...(data.visi.akronim ? [data.visi.akronim] : []), "", "MISI", ...misiFinal.map((m, i) => `${i + 1}. ${m}`), "", "TUJUAN", ...tujuanFinal.map((t, i) => `${i + 1}. ${t}`), "", "PROGRAM KEGIATAN", ...programFinal.flatMap(p => [`Tujuan: ${p.tujuan}`, ...p.items.map(it => `  - ${it.nama} (${it.waktu})`), ""])].join("\n");
+  const downloadTxt = () => {
+    const blob = new Blob([buildPlainText()], {
+      type: "text/plain;charset=utf-8"
+    });
+    triggerDownload(`Visi-Misi-Tujuan-Program-${(data.profil.nama || "sekolah").replace(/\s+/g, "_")}.txt`, blob);
+  };
+  const copyTxt = async () => {
+    const text = buildPlainText();
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        throw new Error("clipboard API tidak tersedia");
+      }
+      setCopyState("ok");
+    } catch (_e) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        setCopyState("ok");
+      } catch (_e2) {
+        setCopyState("fail");
+      }
+    }
+    setTimeout(() => setCopyState("idle"), 2500);
+  };
+  const printPDF = () => {
+    window.print();
+  };
+  const buildWordHtml = () => {
+    const esc = s => (s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const misiHtml = misiFinal.map(m => `<li>${esc(m)}</li>`).join("");
+    const tujuanHtml = tujuanFinal.map(t => `<li>${esc(t)}</li>`).join("");
+    const programHtml = programFinal.filter(p => p.items.length).map(p => `
+      <p style="font-size:11pt;color:#555;margin:14px 0 4px;"><em>${esc(p.tujuan)}</em></p>
+      <ul>${p.items.map(it => `<li>${esc(it.nama)} <span style="color:#666;">(${esc(it.waktu)})</span>${it.deskripsi ? `<br/><span style=\"font-size:10pt;color:#666;\">${esc(it.deskripsi)}</span>` : ""}</li>`).join("")}</ul>
+    `).join("");
+    const checkHtml = check ? `
+      <h2 style="font-family:'Cambria',serif;font-size:13pt;color:#8a6d1a;border-bottom:1px solid #ddd;padding-bottom:4px;">Penyelarasan</h2>
+      <ul>${PENYELARASAN_QUESTIONS.map((q, i) => {
+      const c = check.hasil && check.hasil[i] || {
+        terpenuhi: false,
+        catatan: "—"
+      };
+      return `<li>${c.terpenuhi ? "&#10003;" : "&#9651;"} ${esc(q)} <span style="color:#666;font-size:10pt;">— ${esc(c.catatan)}</span></li>`;
+    }).join("")}</ul>
+      ${check.catatanUmum ? `<p style="font-size:10.5pt;color:#555;"><strong>Catatan umum:</strong> ${esc(check.catatanUmum)}</p>` : ""}
+    ` : "";
+    return `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+<head><meta charset="utf-8"><title>Visi Misi Tujuan</title>
+<style>
+  body{font-family:'Calibri','Segoe UI',sans-serif; color:#1a1a1a; font-size:11pt;}
+  h1{font-family:'Cambria',serif; font-size:18pt; margin-bottom:2px;}
+  .sub{color:#555; font-size:10.5pt; margin-bottom:22px;}
+  h2{font-family:'Cambria',serif; font-size:13pt; color:#8a6d1a; border-bottom:1px solid #ddd; padding-bottom:4px; margin-top:22px;}
+  .visi{font-family:'Cambria',serif; font-style:italic; font-size:14pt; line-height:1.5;}
+  li{margin-bottom:6px; line-height:1.5;}
+</style></head>
+<body>
+  <h1>Visi, Misi, Tujuan, dan Program Kegiatan</h1>
+  <p class="sub">${esc(data.profil.nama)} &middot; ${esc(data.profil.jenjang)}</p>
+  <h2>Visi</h2>
+  <p class="visi">&ldquo;${esc(data.visi.kalimat)}&rdquo;</p>
+  ${data.visi.akronim ? `<p style="font-size:10.5pt;color:#8a6d1a;background:#faf6e8;border:1px solid #e8dcb0;border-radius:6px;padding:6px 10px;display:inline-block;">${esc(data.visi.akronim)}</p>` : ""}
+  <h2>Misi</h2>
+  <ol>${misiHtml}</ol>
+  <h2>Tujuan</h2>
+  <ol>${tujuanHtml}</ol>
+  <h2>Program Kegiatan</h2>
+  ${programHtml || "<p><em>Belum ada.</em></p>"}
+  ${checkHtml}
+</body></html>`;
+  };
+  const [wordError, setWordError] = useState(null);
+  const downloadWord = () => {
+    setWordError(null);
+    try {
+      const html = buildWordHtml();
+      const blob = new Blob(['\ufeff', html], {
+        type: "application/octet-stream"
+      });
+      triggerDownload(`Visi-Misi-Tujuan-Program-${(data.profil.nama || "sekolah").replace(/\s+/g, "_")}.doc`, blob);
+    } catch (e) {
+      setWordError("Unduhan gagal dimulai. Coba tombol 'Buka Pratinjau' di sebelahnya, lalu simpan dari sana.");
+    }
+  };
+  const previewWord = () => {
+    try {
+      const html = buildWordHtml();
+      const blob = new Blob([html], {
+        type: "text/html"
+      });
+      const url = URL.createObjectURL(blob);
+      window.open(url, "_blank");
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+    } catch (e) {
+      setWordError("Tidak dapat membuka pratinjau. Coba gunakan tombol Salin Teks sebagai alternatif.");
+    }
+  };
+  return /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h2", null, "Penyelarasan & Hasil Akhir"), /*#__PURE__*/React.createElement("p", {
+    className: "lede"
+  }, "Langkah terakhir: memastikan visi, misi, dan tujuan selaras satu sama lain serta tidak bertentangan dengan Tujuan Pendidikan Nasional, sebelum digunakan dalam dokumen KOSP."), /*#__PURE__*/React.createElement(AIBlock, {
+    title: "Bantuan AI · Cek Penyelarasan",
+    loading: loading,
+    error: error,
+    onRun: run,
+    runLabel: check ? "Jalankan Ulang" : "Jalankan Cek Penyelarasan"
+  }, check && /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 6
+    }
+  }, PENYELARASAN_QUESTIONS.map((q, i) => {
+    const c = check.hasil && check.hasil[i] || {
+      terpenuhi: false,
+      catatan: "—"
+    };
+    return /*#__PURE__*/React.createElement("div", {
+      key: i,
+      className: "checklist-item"
+    }, /*#__PURE__*/React.createElement("span", {
+      className: "icon"
+    }, c.terpenuhi ? "✓" : "△"), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+      className: "q",
+      style: {
+        color: c.terpenuhi ? "var(--ink-dim)" : "var(--amber)"
+      }
+    }, q), /*#__PURE__*/React.createElement("div", {
+      className: "note"
+    }, c.catatan)));
+  }), check.catatanUmum && /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 12,
+      fontSize: 12.5,
+      color: "var(--ink-dim)"
+    }
+  }, /*#__PURE__*/React.createElement("strong", {
+    style: {
+      color: "var(--gold-soft)"
+    }
+  }, "Catatan umum:"), " ", check.catatanUmum))), /*#__PURE__*/React.createElement("h2", {
+    style: {
+      marginTop: 32
+    }
+  }, "Dokumen Final"), /*#__PURE__*/React.createElement("div", {
+    className: "final-doc"
+  }, /*#__PURE__*/React.createElement("h3", null, "Visi"), /*#__PURE__*/React.createElement("div", {
+    className: "visi-text"
+  }, "\"", data.visi.kalimat || "—", "\""), data.visi.akronim && /*#__PURE__*/React.createElement("div", {
+    className: "akronim-tag",
+    style: {
+      display: "inline-block",
+      marginTop: 10
+    }
+  }, data.visi.akronim), /*#__PURE__*/React.createElement("h3", null, "Misi"), misiFinal.length ? /*#__PURE__*/React.createElement("ol", null, misiFinal.map((m, i) => /*#__PURE__*/React.createElement("li", {
+    key: i
+  }, m))) : /*#__PURE__*/React.createElement("p", {
+    className: "empty-note"
+  }, "Belum ada."), /*#__PURE__*/React.createElement("h3", null, "Tujuan"), tujuanFinal.length ? /*#__PURE__*/React.createElement("ol", null, tujuanFinal.map((t, i) => /*#__PURE__*/React.createElement("li", {
+    key: i
+  }, t))) : /*#__PURE__*/React.createElement("p", {
+    className: "empty-note"
+  }, "Belum ada."), /*#__PURE__*/React.createElement("h3", null, "Program Kegiatan"), programFinal.some(p => p.items.length) ? programFinal.filter(p => p.items.length).map((p, i) => /*#__PURE__*/React.createElement("div", {
+    key: i,
+    style: {
+      marginBottom: 12
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 12.5,
+      color: "var(--ink-faint)",
+      marginBottom: 4
+    }
+  }, p.tujuan), /*#__PURE__*/React.createElement("ul", null, p.items.map((it, j) => /*#__PURE__*/React.createElement("li", {
+    key: j
+  }, it.nama, " ", /*#__PURE__*/React.createElement("span", {
+    className: "waktu-tag"
+  }, it.waktu)))))) : /*#__PURE__*/React.createElement("p", {
+    className: "empty-note"
+  }, "Belum ada.")), /*#__PURE__*/React.createElement("div", {
+    className: "actions-row"
+  }, /*#__PURE__*/React.createElement(Btn, {
+    variant: "ghost",
+    onClick: prev
+  }, "← Kembali"), /*#__PURE__*/React.createElement("div", {
+    className: "right"
+  }, /*#__PURE__*/React.createElement(Btn, {
+    variant: "ghost",
+    small: true,
+    onClick: copyTxt
+  }, copyState === "ok" ? "Tersalin ✓" : copyState === "fail" ? "Gagal, coba lagi" : "Salin Teks"), /*#__PURE__*/React.createElement(Btn, {
+    variant: "ghost",
+    small: true,
+    onClick: downloadTxt
+  }, "Unduh .txt"), /*#__PURE__*/React.createElement(Btn, {
+    variant: "ghost",
+    small: true,
+    onClick: printPDF
+  }, "Cetak / Simpan PDF"), /*#__PURE__*/React.createElement(Btn, {
+    variant: "ghost",
+    small: true,
+    onClick: previewWord
+  }, "Buka Pratinjau Word"), /*#__PURE__*/React.createElement(Btn, {
+    small: true,
+    onClick: downloadWord
+  }, "Unduh Word (.doc)"))), wordError && /*#__PURE__*/React.createElement("div", {
+    className: "error-line",
+    style: {
+      marginTop: 10
+    }
+  }, wordError), /*#__PURE__*/React.createElement("div", {
+    className: "hint",
+    style: {
+      marginTop: 10
+    }
+  }, "Cetak/Simpan PDF menggunakan dialog cetak peramban Anda (pilih \"Simpan sebagai PDF\"). Jika unduhan Word tidak berjalan (umum terjadi di beberapa peramban Android), gunakan \"Buka Pratinjau Word\" lalu simpan dari menu peramban (⋮ atau Bagikan)."));
+}
+
+/* ---------------- App shell ---------------- */
+function App() {
+  const [step, setStep] = useState(0);
+  const [data, setData] = useState({
+    profil: {
+      nama: "",
+      jenjang: "",
+      kekhasan: "",
+      tahap: "siap"
+    },
+    karakteristik: {
+      rapor: "",
+      murid: "",
+      pendidik: "",
+      sarana: ""
+    },
+    aspirasi: {},
+    visi: {
+      kalimat: "",
+      akronim: "",
+      indikator: [],
+      aiDraft: null
+    },
+    misi: {
+      byIndikator: {}
+    },
+    tujuan: {
+      byMisi: {}
+    },
+    program: {
+      byTujuan: {}
+    },
+    penyelarasan: null
+  });
+  const go = n => setStep(Math.max(0, Math.min(STEPS.length - 1, n)));
+  const stepProps = {
+    data,
+    setData,
+    next: () => go(step + 1),
+    prev: () => go(step - 1)
+  };
+  return /*#__PURE__*/React.createElement("div", {
+    className: "app-shell"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "masthead"
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    className: "eyebrow"
+  }, "Panduan Kurikulum Satuan Pendidikan · Edisi Revisi 2025"), /*#__PURE__*/React.createElement("h1", null, "Perumus Visi, Misi, dan Tujuan")), data.profil.nama && /*#__PURE__*/React.createElement("div", {
+    className: "school-tag"
+  }, /*#__PURE__*/React.createElement("strong", null, data.profil.nama), data.profil.jenjang || "—")), /*#__PURE__*/React.createElement("div", {
+    className: "layout"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "thread-rail"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "stem"
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "stem-fill",
+    style: {
+      height: `${step / (STEPS.length - 1) * 100}%`
+    }
+  }), STEPS.map(s => /*#__PURE__*/React.createElement("div", {
+    key: s.id,
+    className: `step-node ${s.id === step ? "active" : ""} ${s.id < step ? "done" : ""}`,
+    onClick: () => s.id <= step && go(s.id)
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "dot"
+  }, s.id < step ? "✓" : s.id + 1), /*#__PURE__*/React.createElement("div", {
+    className: "label"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "t"
+  }, s.t), /*#__PURE__*/React.createElement("div", {
+    className: "s"
+  }, s.s))))), /*#__PURE__*/React.createElement("div", {
+    className: "panel"
+  }, step === 0 && /*#__PURE__*/React.createElement(StepProfil, stepProps), step === 1 && /*#__PURE__*/React.createElement(StepKarakteristik, stepProps), step === 2 && /*#__PURE__*/React.createElement(StepAspirasi, stepProps), step === 3 && /*#__PURE__*/React.createElement(StepVisi, stepProps), step === 4 && /*#__PURE__*/React.createElement(StepMisi, stepProps), step === 5 && /*#__PURE__*/React.createElement(StepTujuan, stepProps), step === 6 && /*#__PURE__*/React.createElement(StepProgram, stepProps), step === 7 && /*#__PURE__*/React.createElement(StepFinal, stepProps))), /*#__PURE__*/React.createElement(PrintDoc, {
+    data: data
+  }));
+}
+function PrintDoc({
+  data
+}) {
+  const {
+    misiFinal,
+    tujuanFinal,
+    programFinal
+  } = buildDocumentModel(data);
+  const check = data.penyelarasan;
+  return /*#__PURE__*/React.createElement("div", {
+    id: "print-root"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "p-title"
+  }, "Visi, Misi, Tujuan, dan Program Kegiatan"), /*#__PURE__*/React.createElement("div", {
+    className: "p-sub"
+  }, data.profil.nama || "—", " · ", data.profil.jenjang || "—"), /*#__PURE__*/React.createElement("h3", null, "Visi"), /*#__PURE__*/React.createElement("div", {
+    className: "p-visi"
+  }, "\"", data.visi.kalimat || "—", "\""), data.visi.akronim && /*#__PURE__*/React.createElement("div", {
+    className: "p-sub",
+    style: {
+      marginTop: 4
+    }
+  }, data.visi.akronim), /*#__PURE__*/React.createElement("h3", null, "Misi"), misiFinal.length ? /*#__PURE__*/React.createElement("ol", null, misiFinal.map((m, i) => /*#__PURE__*/React.createElement("li", {
+    key: i
+  }, m))) : /*#__PURE__*/React.createElement("p", null, "Belum ada."), /*#__PURE__*/React.createElement("h3", null, "Tujuan"), tujuanFinal.length ? /*#__PURE__*/React.createElement("ol", null, tujuanFinal.map((t, i) => /*#__PURE__*/React.createElement("li", {
+    key: i
+  }, t))) : /*#__PURE__*/React.createElement("p", null, "Belum ada."), /*#__PURE__*/React.createElement("h3", null, "Program Kegiatan"), programFinal.some(p => p.items.length) ? programFinal.filter(p => p.items.length).map((p, i) => /*#__PURE__*/React.createElement("div", {
+    key: i,
+    style: {
+      marginBottom: 10
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "p-sub",
+    style: {
+      fontStyle: "italic"
+    }
+  }, p.tujuan), /*#__PURE__*/React.createElement("ul", null, p.items.map((it, j) => /*#__PURE__*/React.createElement("li", {
+    key: j
+  }, it.nama, " ", /*#__PURE__*/React.createElement("span", {
+    className: "p-waktu"
+  }, "(", it.waktu, ")")))))) : /*#__PURE__*/React.createElement("p", null, "Belum ada."), check && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("h3", null, "Penyelarasan"), PENYELARASAN_QUESTIONS.map((q, i) => {
+    const c = check.hasil && check.hasil[i] || {
+      terpenuhi: false,
+      catatan: "—"
+    };
+    return /*#__PURE__*/React.createElement("div", {
+      key: i,
+      className: "p-check-item"
+    }, c.terpenuhi ? "✓" : "△", " ", q, " ", /*#__PURE__*/React.createElement("span", {
+      className: "p-note"
+    }, "— ", c.catatan));
+  })));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(/*#__PURE__*/React.createElement(App, null));
+</script>
+</body>
+</html>

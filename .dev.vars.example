@@ -1,0 +1,12 @@
+# Salin berkas ini menjadi ".dev.vars" untuk pengembangan lokal (wrangler dev).
+# JANGAN commit berkas ".dev.vars" (sudah dimasukkan ke .gitignore).
+#
+# Di dashboard Cloudflare (untuk deployment sungguhan), isi variabel yang sama lewat:
+# Workers & Pages → project ini → Settings → Variables and Secrets.
+
+# API key Anthropic, dari https://console.anthropic.com/settings/keys
+ANTHROPIC_API_KEY=sk-ant-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+
+# Diisi SETELAH Anda membuat Access Application di Cloudflare Zero Trust (lihat README.md).
+ACCESS_TEAM_DOMAIN=namatim.cloudflareaccess.com
+ACCESS_AUD=isi-dengan-aud-tag-dari-access-application

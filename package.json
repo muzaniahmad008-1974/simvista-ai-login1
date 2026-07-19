@@ -1,0 +1,10 @@
+{
+  "name": "simulator-visi-misi-tujuan-cloudflare-device",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Simulator AI perumusan Visi, Misi, Tujuan, dan Program Kegiatan satuan pendidikan — versi Cloudflare Workers dengan SSO per-individu (Cloudflare Access) dan pembatasan satu perangkat aktif per email.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  }
+}

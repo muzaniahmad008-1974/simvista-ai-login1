@@ -1,0 +1,13 @@
+name = "simulator-visi-misi-tujuan-device"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+[assets]
+directory = "."
+binding = "ASSETS"
+
+# Setelah membuat KV Namespace (lihat README.md, Bagian 3), isi "id" di bawah ini
+# dengan ID yang diberikan Cloudflare.
+[[kv_namespaces]]
+binding = "DEVICE_BINDINGS"
+id = "isi-dengan-id-kv-namespace-anda"
